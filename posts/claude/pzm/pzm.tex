@@ -1,0 +1,1086 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod,
+  twoside]{scrartcl}
+\usepackage{xcolor}
+\usepackage[left=1.1in, right=1in, top=0.8in, bottom=0.8in,
+paperheight=9.5in, paperwidth=7in, includemp=TRUE, marginparwidth=0in,
+marginparsep=0in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{3}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmathfont[]{Garamond-Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\setlength\heavyrulewidth{0ex}
+\setlength\lightrulewidth{0ex}
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\cehead{
+  Brian Weatherson
+  }
+\cohead{
+  Rules, Goals, and Infinite Frames
+  }
+\ohead{\bfseries \pagemark}
+\cfoot{}
+\makeatletter
+\newcommand*\NoIndentAfterEnv[1]{%
+  \AfterEndEnvironment{#1}{\par\@afterindentfalse\@afterheading}}
+\makeatother
+\NoIndentAfterEnv{itemize}
+\NoIndentAfterEnv{enumerate}
+\NoIndentAfterEnv{description}
+\NoIndentAfterEnv{quote}
+\NoIndentAfterEnv{equation}
+\NoIndentAfterEnv{longtable}
+\NoIndentAfterEnv{abstract}
+\renewenvironment{abstract}
+ {\vspace{-1.25cm}
+ \quotation\small\noindent\emph{Abstract}:}
+ {\endquotation}
+\newfontfamily\tfont{EB Garamond}
+\addtokomafont{disposition}{\rmfamily}
+\addtokomafont{descriptionlabel}{\rmfamily}
+\addtokomafont{title}{\normalfont\itshape}
+\let\footnoterule\relax
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage
+  \null
+  \vskip 2em%
+  \begin{center}%
+  \let \footnote \thanks
+    {\itshape\huge\@title \par}%
+    \vskip 0.5em%  % Reduced from default
+    {\large
+      \lineskip 0.3em%  % Reduced from default 0.5em
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par}%
+    \vskip 0.5em%  % Reduced from default
+    {\large \@date}%
+  \end{center}%
+  \par
+  }
+\makeatother
+\RequirePackage{lettrine}
+
+\renewenvironment{abstract}
+ {\quotation\small\noindent\emph{Abstract}:}
+ {\endquotation\vspace{-0.02cm}}
+
+\setmainfont{EB Garamond Math}[
+  BoldFont = {EB Garamond SemiBold},
+  ItalicFont = {EB Garamond Italic},
+  RawFeature = {+smcp},
+]
+
+\newfontfamily\scfont{EB Garamond Regular}[RawFeature=+smcp]
+\renewcommand{\textsc}[1]{{\scfont #1}}
+
+\renewcommand{\LettrineTextFont}{\scfont}
+% Number theorem-like environments straight through (Theorem 1, Theorem 2, ...)
+% rather than by section (1.1, 1.2, ...), which is Quarto's LaTeX default.
+% Guarded, since Quarto only defines a counter for environments the document uses.
+\makeatletter
+\AtBeginDocument{%
+  \@for\bw@thm:={theorem,lemma,corollary,proposition,conjecture,definition,%
+                 example,exercise,refremark,refsolution}\do{%
+    \@ifundefined{c@\bw@thm}{}{\expandafter\counterwithout\expandafter{\bw@thm}{section}}%
+  }%
+}
+\makeatother
+\usepackage{amsfonts}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\usepackage{amsthm}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\AtBeginDocument{\renewcommand*{\proofname}{Proof}}
+\newtheorem*{remark}{Remark}
+\newtheorem*{solution}{Solution}
+\newtheorem{refremark}{Remark}[section]
+\newtheorem{refsolution}{Solution}[section]
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Rules{,} Goals{,} and Infinite Frames},
+  pdfauthor={Brian Weatherson},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Rules, Goals, and Infinite Frames}
+\author{Brian Weatherson}
+\date{2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Zendejas Medina argues that belief-relative perspectival rules cannot
+always be represented as maximising expected utility, but that
+evidence-relative rules can be, given two constraints on rational
+belief: Value Rationality and Non-Delusion About Rationality. His frames
+are finite, and he leaves open whether the positive result extends to
+infinite frames. This note shows that it does not. In countably infinite
+frames, linear independence of the agent's probability functions no
+longer suffices for representability. And there is a countable frame,
+generated from a regular prior by conditionalising on reflexive,
+transitive, nested evidence, that satisfies Value Rationality (for
+bounded utilities and finite option sets) and Non-Delusion About
+Rationality at every world, but in which a perspectival rule is not
+representable by any utility function, bounded or not. The rule can be
+generated by a strict-threshold principle. The failure lies in the step
+from linear independence to representability, not in the step from the
+two constraints to linear independence. The feature of the frame that
+blocks representation is the same feature that secures Value. This note
+was drafted by an AI system; the opening section says who did what.
+\end{abstract}
+
+\counterwithout{proposition}{section}
+
+
+\setstretch{1.1}
+\section*{A Note on Authorship}\label{a-note-on-authorship}
+\addcontentsline{toc}{section}{A Note on Authorship}
+
+This note was drafted by Claude (Claude Opus 5.5, a large language model
+developed by Anthropic), in a conversation with Brian Weatherson on
+21--22 November 2026, and then edited by Weatherson. Since most of the
+results are Claude's, it seems important to be specific about who did
+what.
+
+Weatherson asked whether the arguments of Zendejas Medina
+(\citeproc{ref-ZendejasMedina2026}{2026}) extend to infinite frames. He
+supplied that paper and his own earlier paper
+(\citeproc{ref-WeathersonDIF}{Weatherson, forthcoming}), from which the
+frames called \textbf{Bentham} and \textbf{Coin} below are taken. He
+identified the two places where Zendejas Medina's positive argument
+relies on finiteness, which is the structure used in
+Section~\ref{sec-where}. He suggested the double-headed coin version of
+the main example. He proposed restricting attention to bounded utilities
+and finite option sets, with the rationale about dilemmas given in
+Section~\ref{sec-framework}. And he asked for the Value result to be
+proved for arbitrary finite option sets rather than only for two
+options.
+
+Claude noticed that \textbf{Bentham} refutes the infinite analogue of
+the sufficiency half of Zendejas Medina's Result 2. It constructed the
+\textbf{Hidden Tails} frame and proved the propositions about it,
+observed the general linear independence result for transitive prior
+frames (Proposition~\ref{prp-transitive-li}) and the sufficient
+condition in Proposition~\ref{prp-uniform}, and wrote the first draft of
+this text, including all the proofs.
+
+Claude checked the proofs by hand. It also checked the Value result
+(Proposition~\ref{prp-ht-value}) numerically, for two, three, and five
+options, using utilities that are eventually constant on the
+finite-\emph{F} worlds so that the infinite sums can be computed
+exactly. {[}BW: add a description of your own checking and editing
+here.{]} Readers should check the proofs before relying on them.
+
+This note is not for journal publication; notes with this proportion of
+AI-assistance are not good uses of journal space. It is posted as a
+supplement to Weatherson (\citeproc{ref-WeathersonDIF}{forthcoming}).
+
+\section{Introduction}\label{sec-intro}
+
+Pablo Zendejas Medina (\citeproc{ref-ZendejasMedina2026}{2026}) asks
+whether every perspectival normative principle can be represented as
+requiring the maximisation of expected utility, relative to some utility
+function. A perspectival principle, or \emph{rule}, is one whose
+verdicts at a world depend only on the agent's probabilities at that
+world. Outcomes may be individuated as finely as one likes, so that the
+representing utility function can be sensitive to anything the rule is
+sensitive to. He calls the claim that such a representation always
+exists the Universal Representability Conjecture.
+
+His answer has two parts. If the probabilities are the agent's actual
+credences, the conjecture is false. The reason is that higher-order
+uncertainty allows the agent's probability functions at different worlds
+to be linearly dependent, and his Result 2 shows that every perspectival
+rule is representable in a finite frame iff the probability functions in
+the frame are linearly independent. But if the probabilities are the
+credences it would be rational to have, then two constraints on rational
+belief, Value Rationality and Non-Delusion About Rationality, guarantee
+linear independence (his Result 3), and hence representability.
+
+All of this is for finite frames. Zendejas Medina notes that the
+negative argument extends easily to infinite frames, since a finite
+counterexample can be embedded in an infinite frame. He also notes that
+it is an open question whether the positive argument does
+(\citeproc{ref-ZendejasMedina2026}{Zendejas Medina 2026, n. 2} and 37).
+This note answers that question negatively, at least for countably
+infinite frames.
+
+The positive argument has two steps, and finiteness matters at both:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Value Rationality and Non-Delusion About Rationality jointly imply
+  linear independence.
+\item
+  Linear independence implies that every perspectival rule is
+  representable.
+\end{enumerate}
+
+The main results are these:
+
+\begin{itemize}
+\tightlist
+\item
+  Step 2 fails in countable frames. The frame \textbf{Bentham} from
+  Weatherson (\citeproc{ref-WeathersonDIF}{forthcoming}) is linearly
+  independent, but a perspectival rule is not representable in it by any
+  utility function (Section~\ref{sec-li}). \textbf{Bentham} also
+  satisfies Value Rationality. It violates Non-Delusion About
+  Rationality, but only at a world with probability zero.
+\item
+  A modified frame, \textbf{Hidden Tails}, has a regular prior and
+  reflexive, transitive, nested evidence. It satisfies Value Rationality
+  (for bounded utilities and finite option sets), satisfies Non-Delusion
+  About Rationality at every world, and is linearly independent. Yet a
+  perspectival rule is not representable in it by any utility function
+  (Section~\ref{sec-hidden}). So the conjunction of Value Rationality
+  and Non-Delusion About Rationality does not imply representability in
+  countable frames.
+\item
+  The unrepresentable rule in \textbf{Hidden Tails} is generated by a
+  natural strict-threshold principle of the kind discussed by Smith and
+  Jackson (\citeproc{ref-SmithJackson2006}{2006})
+  (Section~\ref{sec-threshold}).
+\item
+  Step 1, read as a claim about algebraic linear independence, survives
+  for a broad class of countable frames
+  (Proposition~\ref{prp-transitive-li}). But the condition that step 1
+  would need to deliver in infinite frames is stronger than linear
+  independence, and Value Rationality plus Non-Delusion About
+  Rationality do not deliver it (Section~\ref{sec-where}).
+\end{itemize}
+
+\section{Framework}\label{sec-framework}
+
+We follow Zendejas Medina's definitions, changing only what infinitude
+requires.
+
+A \emph{frame} is a triple ⟨Ω, P, O⟩. Ω is a countable (finite or
+countably infinite) set of worlds. P assigns to each world \emph{w} a
+countably additive probability function \(P_w\) defined on all subsets
+of Ω. O is a finite set of at least two options. Write \([P = P_w]\) for
+\(\{v \in \Omega : P_v = P_w\}\).
+
+A \emph{rule} R assigns a non-empty subset of O to each world. It is
+\emph{perspectival} iff \(R(w) = R(v)\) whenever \(P_w = P_v\).
+
+A \emph{utility function} is a function
+\(u: O \times \Omega \to \mathbb{R}\). Write \(u_\phi\) for
+\(u(\phi, \cdot)\), and \(E_w u(\phi) = \sum_{v} P_w(v) u(\phi, v)\). We
+say that u's expectations are \emph{defined} if this series converges
+absolutely for every \emph{w} and φ. Bounded utility functions always
+have defined expectations. A utility function u \emph{represents} R iff,
+for every \emph{w}, R(\emph{w}) is exactly the set of options that
+maximise \(E_w u\). R is \emph{representable} iff some u represents it.
+
+A \emph{strategy} is a function \(s : \Omega \to O\) such that
+\(s(w) = s(v)\) whenever \(P_w = P_v\). It is \emph{u-recommended} iff,
+for every \emph{w}, \(s(w)\) maximises \(E_w u\). A probability function
+π \emph{values} P iff, for every bounded utility function u and every
+u-recommended strategy s, and every \(o \in O\),
+
+\[
+\sum_v \pi(v)\, u(s(v), v) \geqslant \sum_v \pi(v)\, u(o, v).
+\]
+
+This is Zendejas Medina's adaptation of the definition in Dorst et al.
+(\citeproc{ref-DorstEtAl2021}{2021}), restricted to bounded utility
+functions.
+
+\begin{description}
+\tightlist
+\item[Value Rationality]
+For every \(w \in \Omega\), \(P_w\) values P.
+\item[Non-Delusion About Rationality]
+For every \(w \in \Omega\), \(P_w([P = P_w]) > 0\).
+\end{description}
+
+Two restrictions differ from Zendejas Medina's setting, and neither
+affects the finite case.
+
+First, valuing quantifies only over bounded utility functions. When Ω is
+finite, every utility function is bounded, so in finite frames this is
+exactly his definition. In infinite frames, unbounded utilities raise
+familiar problems, and they can make even very well-behaved frames fail
+to be valued (\citeproc{ref-WeathersonDIF}{Weatherson, forthcoming, sec.
+3}). The restriction makes Value Rationality easier to satisfy. That
+matters, because a frame satisfying Value Rationality is half of what
+our counterexamples need. But the non-representability results below
+hold for \emph{every} utility function with defined expectations,
+bounded or not, so nothing on the representation side depends on the
+restriction.
+
+Second, O is finite. This is what guarantees that some option always
+maximises expected utility, so that the no-dilemmas assumption built
+into the definition of a rule
+(\citeproc{ref-ZendejasMedina2026}{Zendejas Medina 2026, n. 5}) doesn't
+conflict with representability. With infinite option sets, even results
+that hold for nested evidence in finite frames break down
+(\citeproc{ref-WeathersonDIF}{Weatherson, forthcoming, sec. 2}).
+
+A frame is a \emph{prior frame} if there is a probability function π on
+Ω and a function E from worlds to sets of worlds such that
+\(\pi(E(w)) > 0\) and \(P_w = \pi(\cdot \mid E(w))\) for every \emph{w}.
+Intuitively, E(\emph{w}) is the agent's evidence at \emph{w}. The
+evidence is \emph{reflexive} if \(w \in E(w)\), \emph{transitive} if
+\(v \in E(w)\) implies \(E(v) \subseteq E(w)\), and \emph{nested} if any
+two evidence sets are disjoint or one contains the other. These are the
+conditions under which Geanakoplos
+(\citeproc{ref-Geanakoplos1989}{{[}1989{]} 2021}) showed that more
+informative experiments are more valuable in finite frames. π is
+\emph{regular} if it gives positive probability to every world.
+
+\section{Linear Independence Is Not Enough}\label{sec-li}
+
+One half of Zendejas Medina's Result 2 carries over to countable frames
+unchanged, since its proof uses only finite linear combinations and the
+linearity of expectation.
+
+\begin{proposition}[]\protect\hypertarget{prp-dependent}{}\label{prp-dependent}
+
+If some \(P_k\) is a finite linear combination of probability functions
+in the frame that differ from \(P_k\), then some perspectival rule is
+not representable by any utility function with defined expectations.
+
+\end{proposition}
+
+\begin{proof}
+Exactly as in Zendejas Medina (\citeproc{ref-ZendejasMedina2026}{2026},
+Appendix, proof of Result 2). Pick distinct options φ and ψ. Let
+R(\emph{i}) = \{φ\} if \(P_i = P_k\), and R(\emph{i}) = \{φ, ψ\}
+otherwise. If u represents R, then \(E_i(u_\phi - u_\psi) = 0\) whenever
+\(P_i \neq P_k\). By linearity, the same holds at \emph{k}, so ψ also
+maximises expected utility at \emph{k}.
+\end{proof}
+
+In infinite frames there is a stronger necessary condition. Treat each
+\(P_w\) as an element of \(\ell^1(\Omega)\), the space of absolutely
+summable real functions on Ω, with norm
+\(\lVert x \rVert_1 = \sum_v |x(v)|\).
+
+\begin{proposition}[]\protect\hypertarget{prp-closure}{}\label{prp-closure}
+
+If some \(P_k\) lies in the \(\ell^1\)-norm closure of the linear span
+of the probability functions in the frame that differ from \(P_k\), then
+some perspectival rule is not representable by any bounded utility
+function.
+
+\end{proposition}
+
+\begin{proof}
+Take the same rule as in the previous proof. Suppose a bounded u
+represents it, and let \(d = u_\phi - u_\psi\). The map
+\(x \mapsto \sum_v x(v) d(v)\) is a continuous linear functional on
+\(\ell^1(\Omega)\), since its absolute value is at most
+\(\sup|d| \cdot \lVert x \rVert_1\). It is zero at every
+\(P_i \neq P_k\), so it is zero on their span and on the closure of that
+span. In particular it is zero at \(P_k\). So φ and ψ tie at \emph{k},
+contrary to R(\emph{k}) = \{φ\}.
+\end{proof}
+
+The other half of Result 2, that linear independence suffices for
+representability, fails. The frame \textbf{Bentham} from Weatherson
+(\citeproc{ref-WeathersonDIF}{forthcoming}) shows this.
+
+\textbf{Bentham.} A fair coin is flipped until it lands Tails. F is the
+number of flips, with F = ∞ if it never lands Tails. The worlds are the
+possible values of F. The prior π gives F = \emph{n} probability
+\(2^{-n}\), and gives F = ∞ probability 0. If F = \emph{n}, the agent
+learns that \(F \leqslant n\) and nothing else. If F = ∞, the agent
+learns nothing. So \(P_n = \pi(\cdot \mid F \leqslant n)\) and
+\(P_\infty = \pi\). This is a prior frame with reflexive, transitive,
+nested evidence, although π is not regular.
+
+\begin{proposition}[]\protect\hypertarget{prp-bentham}{}\label{prp-bentham}
+
+In \textbf{Bentham}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The probability functions are linearly independent.
+\item
+  Value Rationality holds.
+\item
+  Non-Delusion About Rationality holds at every finite world, and fails
+  at ∞.
+\item
+  Let O = \{A, B\}, and let R(\emph{n}) = \{A, B\} for every finite
+  \emph{n} and R(∞) = \{B\}. Then R is perspectival, and no utility
+  function with defined expectations represents it.
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+\leavevmode
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  \(P_n\) is supported on \{1, \ldots, \emph{n}\} and gives \emph{n}
+  positive probability. So in any finite linear combination of the
+  \(P_n\) that sums to zero, the coefficient of the \(P_n\) with the
+  largest \emph{n} must be zero, and by induction every coefficient is
+  zero. \(P_\infty\) has infinite support, so it is not a finite linear
+  combination of the \(P_n\).
+\item
+  Weatherson (\citeproc{ref-WeathersonDIF}{forthcoming, sec. 3}) shows
+  that \(P_\infty = \pi\) values the frame, for bounded utilities and
+  finite option sets. Each \(P_n\) is concentrated on \{1, \ldots,
+  \emph{n}\}. Restricted to those worlds, the frame is a finite prior
+  frame with reflexive, transitive, nested evidence, so \(P_n\) values
+  it by Geanakoplos (\citeproc{ref-Geanakoplos1989}{{[}1989{]} 2021}).
+\item
+  \([P = P_n] = \{n\}\) and \(P_n(n) > 0\). But
+  \([P = P_\infty] = \{\infty\}\) and
+  \(P_\infty(\infty) = \pi(F = \infty) = 0\).
+\item
+  All the probability functions are distinct, so R is perspectival.
+  Suppose u represents R, and let \(d = u_A - u_B\). Then \(E_n d = 0\)
+  for every finite \emph{n}, which says that
+  \(\sum_{m \leqslant n} \pi(m) d(m) = 0\) for every \emph{n}. Taking
+  differences, \(d(m) = 0\) for every finite \emph{m}. So
+  \(E_\infty d = \sum_m \pi(m) d(m) + \pi(\infty) d(\infty) = 0\), and A
+  also maximises expected utility at ∞.
+\end{enumerate}
+
+\end{proof}
+
+What goes wrong is that \(P_n \to P_\infty\) in \(\ell^1\):
+\(\lVert P_n - P_\infty \rVert_1 = 2\pi(F > n) \to 0\). So
+\textbf{Bentham} satisfies the hypothesis of
+Proposition~\ref{prp-closure}. Linear independence in the algebraic
+sense rules out exact finite dependencies, but expected utility is also
+continuous, and continuity creates dependencies of its own.
+
+Since \textbf{Bentham} violates Non-Delusion About Rationality, it is
+not a counterexample to the claim that Value Rationality and
+Non-Delusion About Rationality together guarantee representability. It
+does show that the route to that claim through linear independence is
+closed in infinite frames. The next section shows that the claim itself
+is false.
+
+\section{Hidden Tails}\label{sec-hidden}
+
+The trouble with \textbf{Bentham}, for present purposes, is that the
+limit world ∞ is the \emph{least} informed world, and it has probability
+zero. Giving it positive probability would not help, since every finite
+world rules it out. \(P_\infty\) would then put positive weight on a
+world to which every \(P_n\) gives zero, so it would no longer be a
+limit of the \(P_n\), and a utility function could be adjusted at ∞ to
+fit any verdict there. The frame we need reverses the direction of
+information. The limit world should be the \emph{most} informed world,
+and every other world should leave it open.
+
+\textbf{Hidden Tails.} A coin is chosen. With probability \emph{q} ∈ (0,
+1) it is double-headed, and otherwise it is fair. It is flipped until it
+lands Tails. F is the number of flips, with F = ∞ if it never lands
+Tails. The worlds are \(x_1, x_2, \dots\) (where F = \emph{k} for
+\(x_k\)) and \emph{w} (where F = ∞). The prior π matches the chances:
+\(\pi(x_k) = (1-q)2^{-k}\) and \(\pi(w) = q\). If F = \emph{k}, the
+agent learns that \(F \geqslant k\) and nothing else. If F = ∞, the
+agent learns that F = ∞. So
+
+\[
+E(x_k) = G_k := \{x_j : j \geqslant k\} \cup \{w\}, \qquad E(w) = \{w\},
+\]
+
+and \(P_v = \pi(\cdot \mid E(v))\). In particular \(P_{x_1} = \pi\) and
+\(P_w\) is certain of \emph{w}.
+
+As with \textbf{Coin} in Weatherson
+(\citeproc{ref-WeathersonDIF}{forthcoming}), which \textbf{Hidden Tails}
+extends by adding a limit world with positive probability, the evidence
+is simply stipulated.\footnote{It is tempting to motivate it by saying
+  that the agent sees every flip except the one that lands Tails. But an
+  agent who knew how many flips they had seen would then know the exact
+  value of F. The stipulated evidence requires that at \(x_k\) the agent
+  knows that there were at least \emph{k} − 1 Heads, but does not know
+  that there were no more. That is a failure of negative introspection
+  of the familiar kind (\citeproc{ref-Williamson2000}{Williamson 2000}).
+  Zendejas Medina's own negative argument depends on such failures being
+  possible.} Note that \(\pi(G_k \setminus \{w\}) = (1-q)2^{-(k-1)}\),
+so \(P_{x_k}(w) = q / (q + (1-q)2^{-(k-1)})\), which rises towards 1 as
+\emph{k} grows.
+
+\begin{proposition}[]\protect\hypertarget{prp-ht-basic}{}\label{prp-ht-basic}
+
+\textbf{Hidden Tails} is a prior frame with a regular prior and
+reflexive, transitive, nested evidence. It satisfies Non-Delusion About
+Rationality at every world, and its probability functions are linearly
+independent.
+
+\end{proposition}
+
+\begin{proof}
+Regularity is immediate. Reflexivity holds since \(x_k \in G_k\) and
+\(w \in \{w\}\). For transitivity: if \(x_j \in G_k\) then
+\(j \geqslant k\), so \(G_j \subseteq G_k\), and
+\(E(w) = \{w\} \subseteq G_k\) for every \emph{k}. The evidence sets
+form a chain \(G_1 \supsetneq G_2 \supsetneq \dots \supsetneq \{w\}\),
+so they are nested. Non-Delusion About Rationality holds because each
+world \emph{v} is in \([P = P_v]\) and
+\(P_v(v) = \pi(v)/\pi(E(v)) > 0\). Linear independence follows from
+Proposition~\ref{prp-transitive-li} below, which needs only regularity,
+reflexivity, and transitivity.
+\end{proof}
+
+\begin{proposition}[]\protect\hypertarget{prp-ht-value}{}\label{prp-ht-value}
+
+\textbf{Hidden Tails} satisfies Value Rationality.
+
+\end{proposition}
+
+\begin{proof}
+Let O = \{\(o_1\), \ldots, \(o_m\)\}, let u be a utility function with
+\(|u| \leqslant M\), and let s be a u-recommended strategy. Since all
+the probability functions in the frame are distinct, the only constraint
+on s is that it chooses an optimal option at each world. For each
+\emph{k} define
+
+\[
+T^j_k = \sum_{v \in G_k} \pi(v)\, u(o_j, v), \qquad V_k = \sum_{v \in G_k} \pi(v)\, u(s(v), v), \qquad D_k = V_k - \max_j T^j_k.
+\]
+
+\(T^j_k\) is \(\pi(G_k)\) times the expected value, by the lights of
+\(P_{x_k}\), of choosing \(o_j\) everywhere, and \(V_k\) is \(\pi(G_k)\)
+times the expected value of following s. So \(P_{x_k}\) values P iff
+\(D_k \geqslant 0\). \(P_w\) values P trivially, since it is certain of
+\emph{w} and \(s(w)\) is optimal at \emph{w}. So it suffices to show
+that \(D_k \geqslant 0\) for every \emph{k}.
+
+\emph{D is non-increasing.} Since \(s(x_k)\) maximises expected utility
+under \(P_{x_k}\), \(\max_j T^j_k = T^{s(x_k)}_k\). Both \(V_k\) and
+\(T^{s(x_k)}_k\) include the term \(\pi(x_k)\, u(s(x_k), x_k)\), and
+removing it from both leaves sums over \(G_{k+1}\). So
+
+\[
+D_k = V_k - T^{s(x_k)}_k = V_{k+1} - T^{s(x_k)}_{k+1} \geqslant V_{k+1} - \max_j T^j_{k+1} = D_{k+1}.
+\]
+
+\emph{D tends to 0.} The worlds in \(G_k\) other than \emph{w} have
+total probability \((1-q)2^{-(k-1)}\), and \(|u| \leqslant M\). So
+\(V_k \to \pi(w)\, u(s(w), w)\), and \(T^j_k \to \pi(w)\, u(o_j, w)\)
+for each \emph{j}. Since there are finitely many options,
+\(\max_j T^j_k \to \pi(w) \max_j u(o_j, w)\). Since \(s(w)\) is optimal
+at \emph{w}, \(D_k \to 0\).
+
+A non-increasing sequence that tends to 0 has every term at least 0.
+\end{proof}
+
+\begin{proposition}[]\protect\hypertarget{prp-ht-rule}{}\label{prp-ht-rule}
+
+Let O = \{A, B\}, and let R(\(x_k\)) = \{A, B\} for every \emph{k} and
+R(\emph{w}) = \{B\}. Then R is perspectival, and no utility function
+with defined expectations represents it.
+
+\end{proposition}
+
+\begin{proof}
+All the probability functions are distinct, so R is perspectival.
+Suppose u represents R, and let \(d = u_A - u_B\) and
+\(T_k = \sum_{v \in G_k} \pi(v) d(v) = \pi(G_k) E_{x_k} d\). Since A and
+B tie at every \(x_k\), \(T_k = 0\) for every \emph{k}. So
+\(\pi(x_k) d(x_k) = T_k - T_{k+1} = 0\), and \(d(x_k) = 0\), for every
+\emph{k}. Hence \(0 = T_1 = \pi(w) d(w)\), so \(d(w) = 0\), and A also
+maximises expected utility at \emph{w}.
+\end{proof}
+
+So in \textbf{Hidden Tails}, Value Rationality and Non-Delusion About
+Rationality both hold, and the probability functions are linearly
+independent, but not every perspectival rule is representable. Zendejas
+Medina's positive result does not extend to countably infinite frames.
+
+Several features of the example are worth noting.
+
+The problematic world \emph{w} has prior probability \emph{q}, which can
+be as large as we like short of 1. Every agent in the frame gives
+\emph{w} probability at least \emph{q}. So no one can respond that the
+failure occurs only at a world of measure zero. The failure also does
+not depend on unbounded utilities, since Proposition~\ref{prp-ht-rule}
+covers every utility function with defined expectations, and it does not
+depend on infinitely many options, since O has two members.
+
+The evidence satisfies exactly the conditions under which Geanakoplos
+(\citeproc{ref-Geanakoplos1989}{{[}1989{]} 2021}) showed that evidence
+is valuable in finite frames, and the prior is regular. These are the
+conditions Zendejas Medina appeals to in motivating Non-Delusion About
+Rationality: a regular prior updated on factive evidence
+(\citeproc{ref-ZendejasMedina2026}{Zendejas Medina 2026, sec. 7}). There
+is no epistemic failing in the frame.
+
+The feature of the frame that defeats representation is the same feature
+that secures Value. As in \textbf{Bentham}, the probability functions
+converge: \(\lVert P_{x_k} - P_w \rVert_1 = 2(1 - P_{x_k}(w)) \to 0\).
+That is why Proposition~\ref{prp-ht-rule} holds, and \textbf{Hidden
+Tails} satisfies the hypothesis of Proposition~\ref{prp-closure}. But it
+is also what makes the proof of Proposition~\ref{prp-ht-value} work. The
+step showing that \(D_k \to 0\) needs \(s(w)\) to be optimal with
+respect to the limit of the \(P_{x_k}\), and it is because that limit is
+\(P_w\) that it is.
+
+Finally, deleting \emph{w} from the frame, which turns it into
+\textbf{Coin} with a fair coin, leaves the proof of
+Proposition~\ref{prp-ht-value} intact, with limit term 0. So
+\textbf{Coin} satisfies Value for bounded utilities and finite option
+sets. This fits with Weatherson
+(\citeproc{ref-WeathersonDIF}{forthcoming}), where the failure of Value
+in \textbf{Coin} used both unbounded utilities and an infinite option
+set.
+
+\section{A Threshold Principle}\label{sec-threshold}
+
+Zendejas Medina shows that his unrepresentable rule in the finite case
+coincides with the verdicts of two prima facie plausible principles: a
+principle of ex ante fairness, and risk-weighted expected utility theory
+(\citeproc{ref-BuchakRisk}{Buchak 2013}). Neither principle generates
+the rule in Proposition~\ref{prp-ht-rule}. Both give verdicts that vary
+continuously with the probabilities, so if they tie A and B at every
+\(x_k\), they also tie them at \emph{w}. What the rule needs is a
+principle that is permissive at every \(x_k\) and strictly more
+demanding at \emph{w}, even though \(P_w\) is the limit of the
+\(P_{x_k}\). Strict-threshold principles have exactly this form.
+
+To get non-trivial thresholds, refine \textbf{Hidden Tails} slightly. In
+addition to the first coin, a second coin is flipped, independently. It
+lands Heads with chance \emph{t} ∈ (0, 1), and the agent never learns
+how it lands. Each world of \textbf{Hidden Tails} splits into two, one
+for each outcome of the second coin, with the evidence otherwise
+unchanged. Call this \textbf{Hidden Tails+}. Option A violates a moral
+constraint iff the first coin never lands Tails and the second coin
+lands Heads. Call this proposition V. Option B violates no constraint.
+
+Then \(P_w(V) = t\), and
+
+\[
+P_{x_k}(V) = \frac{qt}{q + (1-q)2^{-(k-1)}},
+\]
+
+which increases strictly to \emph{t} and never reaches it.
+
+\begin{description}
+\tightlist
+\item[Strict Threshold]
+Other things being equal, an option is permitted iff the probability
+that it violates the constraint is less than \emph{t}.
+\end{description}
+
+Threshold views of this kind are a standard way for absolutist theories
+to respond to uncertainty (\citeproc{ref-SmithJackson2006}{Smith and
+Jackson 2006}). Strict Threshold permits both options at every world
+where the first coin eventually lands Tails, and only B at the worlds
+where it never does. That is the pattern of
+Proposition~\ref{prp-ht-rule}.
+
+\begin{proposition}[]\protect\hypertarget{prp-threshold}{}\label{prp-threshold}
+
+\textbf{Hidden Tails+} satisfies Value Rationality and Non-Delusion
+About Rationality, and its probability functions are linearly
+independent. The rule determined by Strict Threshold is not
+representable by any utility function with defined expectations.
+
+\end{proposition}
+
+\begin{proof}
+\textbf{Hidden Tails+} is a prior frame with a regular prior and
+reflexive, transitive, nested evidence, so the argument for
+Proposition~\ref{prp-ht-basic} carries over. The proofs of Propositions
+\ref{prp-ht-value} and \ref{prp-ht-rule} carry over too, if each world
+of \textbf{Hidden Tails} is replaced by its two-world cell, and
+\(\pi(w)\, u(o_j, w)\) is replaced by the π-weighted sum of
+\(u(o_j, \cdot)\) over the cell of worlds where the first coin never
+lands Tails. In the proof of Proposition~\ref{prp-ht-rule}, the step
+from \(T_k - T_{k+1} = 0\) now shows that d sums to zero, weighted by π,
+on each cell where F = \emph{k}. So \(T_1\) equals the π-weighted sum of
+d over the limit cell, which is a positive multiple of \(E_w d\). So
+\(E_w d = 0\).
+\end{proof}
+
+A weak-threshold principle, which permits A iff the probability of
+violation is \emph{at most} \emph{t}, does not generate this pattern
+here, since its permission set is closed under limits. Whether a
+threshold is strict or weak is a fine point of formulation, and a theory
+of rational action under deontic constraints should not hang its
+representability on it. That it does is a symptom of the general fact
+behind Proposition~\ref{prp-closure}. Expected utility is continuous in
+the probabilities, and many plausible rules are not.
+
+\section{Where Finiteness Matters}\label{sec-where}
+
+Return to the two steps of Zendejas Medina's positive argument.
+
+Step 1, from Value Rationality and Non-Delusion About Rationality to
+linear independence, was not refuted above. \textbf{Bentham} and
+\textbf{Hidden Tails} are both linearly independent. In fact, for a
+natural class of frames, linear independence in the algebraic sense
+holds without any appeal to Value Rationality and without any finiteness
+assumption.
+
+\begin{proposition}[]\protect\hypertarget{prp-transitive-li}{}\label{prp-transitive-li}
+
+Let ⟨Ω, P, O⟩ be a prior frame with countable Ω, a regular prior π, and
+reflexive, transitive evidence. Then the distinct probability functions
+in the frame are linearly independent, and Non-Delusion About
+Rationality holds.
+
+\end{proposition}
+
+\begin{proof}
+Since π is regular, \(P_v = \pi(\cdot \mid E(v))\) has support exactly
+E(\emph{v}), so \(P_v = P_{v'}\) iff \(E(v) = E(v')\). Suppose
+\(\sum_{i=1}^n c_i P_{w_i} = 0\), where the \(P_{w_i}\) are distinct and
+each \(c_i \neq 0\). Choose \emph{i} so that \(E(w_i)\) is maximal under
+inclusion among \(E(w_1), \dots, E(w_n)\). By reflexivity,
+\(w_i \in E(w_i)\). If \(w_i \in E(w_j)\) for some \emph{j} ≠ \emph{i},
+then by transitivity \(E(w_i) \subseteq E(w_j)\). Since the evidence
+sets are distinct, the inclusion is strict, which contradicts
+maximality. So \(P_{w_i}\) is the only one of these functions that gives
+\(w_i\) positive probability, and evaluating the sum at \(w_i\) gives
+\(c_i P_{w_i}(w_i) = 0\), a contradiction. Non-Delusion About
+Rationality holds because \(P_v(v) > 0\).
+\end{proof}
+
+The proof does not even need the evidence to be nested. So a frame that
+satisfies Value Rationality and Non-Delusion About Rationality but is
+linearly dependent would have to be something other than a prior frame
+with transitive evidence. Whether there is any such countable frame is
+left open here.
+
+Step 2 is where the argument fails. Linear independence is the right
+middle term in finite frames because, in a finite-dimensional space, an
+injective linear map is automatically bounded below. In infinite frames
+the condition step 2 needs is stronger. Index the distinct probability
+functions in the frame by a countable set \emph{I}, and say the frame is
+\emph{uniformly independent} if there is a δ \textgreater{} 0 such that,
+for every finitely supported family of coefficients \((c_i)\),
+
+\[
+\Big\lVert \sum_{i \in I} c_i P_i \Big\rVert_1 \geqslant \delta \sum_{i \in I} |c_i|.
+\]
+
+\begin{proposition}[]\protect\hypertarget{prp-uniform}{}\label{prp-uniform}
+
+In a uniformly independent frame, every perspectival rule is
+representable by a bounded utility function.
+
+\end{proposition}
+
+\begin{proof}
+Let \(S : \ell^1(I) \to \ell^1(\Omega)\) send \((c_i)\) to
+\(\sum_i c_i P_i\). S is a bounded linear operator, and uniform
+independence says it is bounded below, so it is injective with closed
+range. Its adjoint \(S^* : \ell^\infty(\Omega) \to \ell^\infty(I)\)
+sends a bounded function \emph{f} to the family of expectations
+\((\sum_v P_i(v) f(v))_{i \in I}\). By the closed range theorem
+(\citeproc{ref-Rudin1991}{Rudin 1991}, ch.~4), \(S^*\) is surjective.
+Given a perspectival rule R, for each option φ let
+\(y_\phi \in \ell^\infty(I)\) take value 1 at \emph{i} if φ is in the
+verdict R gives where the probability function is \(P_i\), and 0
+otherwise. Choose a bounded \(u_\phi\) with \(S^* u_\phi = y_\phi\).
+Then at every world, the permitted options have expected utility 1 and
+the others have expected utility 0. Since R never gives an empty
+verdict, the permitted options are exactly the maximisers.
+\end{proof}
+
+When Ω is finite, uniform independence is equivalent to linear
+independence, so Proposition~\ref{prp-uniform} includes the sufficiency
+half of Zendejas Medina's Result 2. In countable frames we now have a
+necessary condition for every rule to be representable by bounded
+utilities, namely that no probability function lies in the closed span
+of the others (Proposition~\ref{prp-closure}), and a sufficient one,
+uniform independence. Whether the necessary condition is also sufficient
+is left open.
+
+What matters for the Universal Representability Conjecture is this. Any
+condition strong enough to secure representability by bounded utilities
+in infinite frames must entail the necessary condition of
+Proposition~\ref{prp-closure}. \textbf{Hidden Tails} satisfies Value
+Rationality and Non-Delusion About Rationality and violates it. (And by
+Proposition~\ref{prp-ht-rule}, allowing unbounded utilities doesn't
+help.) So no strengthening of the middle term of the argument will
+rescue the positive result in countable frames, unless the constraints
+on rational belief are strengthened as well.
+
+\section{Discussion}\label{sec-discussion}
+
+What could a defender of the positive result say?
+
+The first option is to deny that \textbf{Hidden Tails} is a possible
+frame on the rational-belief interpretation. But the prior matches the
+chances and is regular, updating is by conditionalisation, and the
+evidence is reflexive, transitive, and nested. The only respect in which
+the agent's evidence is not fully transparent is the failure of negative
+introspection, and Zendejas Medina's own negative argument requires that
+kind of higher-order uncertainty to be possible. The frame also
+satisfies the two constraints he proposes. Ruling it out would require a
+new constraint on rational belief, and it is hard to see what
+independent motivation one could have for a constraint that, in effect,
+forbids rational credences from converging to one another.
+
+The second option is to restrict attention to finite frames, as an
+idealisation. Weatherson (\citeproc{ref-WeathersonDIF}{forthcoming})
+argues that this is not obviously the better idealisation: an infinite
+model is sometimes a better approximation to a finite agent than a large
+finite model. Here the question is sharpened. Zendejas Medina concludes
+that the prospects for a teleological picture of normativity ``depend in
+part on whether it idealizes away from our epistemic failings''
+(\citeproc{ref-ZendejasMedina2026}{Zendejas Medina 2026, sec. 1}).
+\textbf{Hidden Tails} contains no epistemic failings. What blocks
+representation is a structural feature, the convergence of rational
+credences, which finite frames cannot display.
+
+The third option is to say that the verdict of the rule at \emph{w}
+doesn't matter. That might be plausible if \emph{w} had probability
+zero, as the corresponding world does in \textbf{Bentham}. In
+\textbf{Hidden Tails} it has probability \emph{q}.
+
+The fourth option is to allow unbounded utilities, or utilities without
+defined expectations. The non-representability results cover every
+utility function with defined expectations, and a utility function whose
+expectations are undefined cannot represent anything.
+
+The upshot is that in countable frames, Zendejas Medina's conclusion
+about belief-relative rules extends to evidence-relative rules, even
+given the constraints he uses to secure the positive result. Expected
+utility is continuous in the agent's probabilities, rational credences
+can converge, and rules need not respect limits. Some normative
+principles, strict-threshold principles among them, are then not
+representable as the pursuit of any goal, even for an agent whose
+credences are as rational as Value Rationality and Non-Delusion About
+Rationality require.
+
+\subsection*{References}\label{references}
+\addcontentsline{toc}{subsection}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-BuchakRisk}
+Buchak, Lara. 2013. \emph{Risk and Rationality}. Oxford: Oxford
+University Press.
+
+\bibitem[\citeproctext]{ref-DorstEtAl2021}
+Dorst, Kevin, Benjamin A. Levinstein, Bernhard Salow, Brooke E. Husic,
+and Branden Fitelson. 2021. {``Deference Done Better.''}
+\emph{Philosophical Perspectives} 35 (1): 99--150. doi:
+\href{https://doi.org/10.1111/phpe.12156}{10.1111/phpe.12156}.
+
+\bibitem[\citeproctext]{ref-Geanakoplos1989}
+Geanakoplos, John. (1989) 2021. {``Game Theory Without Partitions, and
+Applications to Speculation and Consensus.''} \emph{The B.E. Journal of
+Theoretical Economics} 21 (2): 361--94. doi:
+\url{https://doi.org/10.1515/bejte-2019-0010}.
+
+\bibitem[\citeproctext]{ref-Rudin1991}
+Rudin, Walter. 1991. \emph{Functional Analysis}. 2nd ed. New York:
+McGraw-Hill.
+
+\bibitem[\citeproctext]{ref-SmithJackson2006}
+Smith, Michael, and Frank Jackson. 2006. {``Absolutist Moral Theories
+and Uncertainty.''} \emph{Journal of Philosophy} 103 (6): 267--83. doi:
+\href{https://doi.org/10.5840/jphil2006103614}{10.5840/jphil2006103614}.
+
+\bibitem[\citeproctext]{ref-WeathersonDIF}
+Weatherson, Brian. Forthcoming. {``Deference and Infinite Frames.''}
+\emph{Australasian Journal of Logic}.
+
+\bibitem[\citeproctext]{ref-Williamson2000}
+Williamson, Timothy. 2000. \emph{{Knowledge and its Limits}}. Oxford
+University Press.
+
+\bibitem[\citeproctext]{ref-ZendejasMedina2026}
+Zendejas Medina, Pablo. 2026. {``Could All Rules Have Goals?''}
+\emph{Mind}. doi:
+\href{https://doi.org/10.1093/mind/fzag056}{10.1093/mind/fzag056}.
+Advance article.
+
+\end{CSLReferences}
+
+
+
+\noindent \vspace{1in} Unpublished. Drafted by Claude (Anthropic) and posted online in 2026.
+
+
+\end{document}
