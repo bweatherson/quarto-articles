@@ -1,11 +1,15 @@
 # Options for every note in posts/. Each note lives in its own folder,
 # posts/<slug>/<slug>.qmd, and gets an HTML page and a Typst PDF.
+#
+# The PDF format, claude-paper-typst, is defined in
+# ../_extensions/claude-paper: a copy of the main site's bwpaper extension,
+# giving the same 7 x 9.5in page, EB Garamond, and running heads as the
+# papers on the main site.
 
 freeze: true
 title-block-banner: true
 number-sections: true
 number-depth: 3
-date-format: "D MMMM YYYY"
 
 format:
   html:
@@ -16,22 +20,5 @@ format:
     reference-location: margin
     appendix-cite-as: bibtex
     pagetitle: "{{< meta title >}}"
-  typst:
-    # Use pandoc's citeproc, as the HTML does, rather than Typst's own
-    # bibliography engine. This keeps the shared CSL and lets notes
-    # define extra references inline in their YAML.
-    citeproc: true
-    papersize: us-letter
-    margin:
-      x: 1.3in
-      y: 1.1in
-    fontsize: 11pt
-    mainfont: "Libertinus Serif"
-    section-numbering: "1.1"
-    include-in-header:
-      - text: |
-          #set page(header: context {
-            if here().page() > 1 {
-              align(center, text(size: 8.5pt, tracking: 0.04em, smallcaps[AI-generated manuscript]))
-            }
-          })
+    date-format: "D MMMM YYYY"
+  claude-paper-typst: default
