@@ -72,9 +72,9 @@
   // Space measured in em, so it scales with the text; adjust above/below here.
   set heading(numbering: sectionnumbering)
   show heading: set text(font: heading-family, weight: heading-weight)
-  show heading.where(level: 1): set text(size: 1.2em)
+  show heading.where(level: 1): set text(size: 1.1em)
   show heading.where(level: 1): set block(above: 2em, below: 1em)
-  show heading.where(level: 2): set text(size: 1.08em)
+  show heading.where(level: 2): set text(size: 1.03em)
   show heading.where(level: 2): set block(above: 1.6em, below: 0.8em)
 
   // ---- Definition blocks (e.g. "Guess the Most Probable") ---------------
@@ -99,6 +99,14 @@
     set par(first-line-indent: 0em)
     pad(left: 2em, top: 7pt, bottom: 7pt, it)
   }
+
+  // ---- Bulleted lists: same extra space above and below as numbered ones --
+  show list: it => {
+    pad(top: 7pt, bottom: 7pt, it)
+  }
+
+  // ---- Displayed math (align, equation, ...): 7pt extra above and below ----
+  show math.equation.where(block: true): it => pad(top: 7pt, bottom: 7pt, it)
 
   // ---- Block quotes: same space above and below -------------------------
   show quote.where(block: true): set block(above: 1.1em, below: 1.1em)
@@ -149,10 +157,10 @@
   // `# References {-}`, in which case that heading is shown small instead.
   show heading.where(numbering: none): it => {
     if it.body == [References] {
-      // the level-1 heading rules above have already scaled the text by 1.2,
-      // so these sizes are divided by 1.2 to match the heading used below
+      // the level-1 heading rules above have already scaled the text by 1.1,
+      // so these sizes are divided by 1.1 to match the heading used below
       block(above: 1.5em, below: 0.75em,
-        text(size: 1.05em / 1.2, it.body))
+        text(size: 1.05em / 1.1, it.body))
     } else { it }
   }
   show <refs>: it => {

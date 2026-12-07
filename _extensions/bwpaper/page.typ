@@ -15,7 +15,8 @@
         // even (left-hand) pages: number outside, author in the centre
         grid(columns: (1fr, auto, 1fr),
           align(left, strong(counter(page).display())),
-          emph[Brian Weatherson],
+          // `anonymous: true` in a paper's YAML leaves the author out (for review copies)
+          $if(anonymous)$[]$else$emph[Brian Weatherson]$endif$,
           [])
       } else {
         // odd (right-hand) pages: title in the centre, number outside

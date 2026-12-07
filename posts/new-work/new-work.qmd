@@ -26,6 +26,7 @@ format:
   bwpaper-typst:
     # Typst counterparts of the commands defined for the pdf version below
     # (expanded by the bwpaper extension's math-macros.lua).
+    output-file: "New Work (Typst)"
     math-macros:
       nmodels: '\nvDash'
       tick: '\checkmark'
@@ -219,48 +220,13 @@ font_opts <- list(extra.preamble = c("\\usepackage{fontspec}",
                                      "\\setmainfont{Scala Sans Pro}"))
 ```
 
-```{r engine='tikz', engine.opts=font_opts}
+```{r engine='tikz', engine.opts=font_opts, code=readLines('simple-frame.tikz')}
 #| label: fig-simple-frame
 #| fig.cap: "Possibility frame with refinement (dashed, $\\geqslant$) and $R$-accessibility (solid arrows) relations"
 #| fig.ext: 'jpg'
 #| fig.align: center
 #| cache: FALSE
 #| echo: FALSE
-
-\usetikzlibrary{arrows.meta, positioning, calc}
-\begin{tikzpicture}[
-    >=stealth,
-    node distance=2cm,
-    poss/.style={circle, draw, inner sep=1.5pt, minimum size=6mm, font=\small},
-    Rarrow/.style={->, thick},
-    refine/.style={dashed, thick, -},
-]
-
-% x-possibilities on the left
-\node[poss] (x1) at (0, 2.5) {$x_1$};
-\node[poss] (x2) at (-1.2, 0) {$x_2$};
-\node[poss] (x3) at (1.2, 0) {$x_3$};
-
-% y-possibilities on the right
-\node[poss] (y1) at (6, 2.5) {$y_1$};
-\node[poss, label=below:{\small $p$}] (y2) at (4.8, 0) {$y_2$};
-\node[poss] (y3) at (7.2, 0) {$y_3$};
-
-% Refinement relations (dashed, no arrowheads)
-\draw[refine] (x1) -- (x2);
-\draw[refine] (x1) -- (x3);
-\draw[refine] (y1) -- (y2);
-\draw[refine] (y1) -- (y3);
-
-% R-relations (solid arrows).  The bends keep the bottom-row arrows from
-% slicing through intermediate nodes — tweak the `bend` numbers to taste.
-\draw[Rarrow] (x1) -- (y1);
-\draw[Rarrow] (x1) to[bend left=10] (y2);
-\draw[Rarrow] (x1) to[bend left=20] (y3);
-\draw[Rarrow] (x2) to[bend right=20] (y2);
-\draw[Rarrow] (x3) to[bend right=35] (y3);
-
-\end{tikzpicture}
 ```
 
 # Dempster-Shafer Functions {#sec-sec2}
