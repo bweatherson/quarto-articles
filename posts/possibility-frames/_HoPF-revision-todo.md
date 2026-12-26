@@ -2,6 +2,8 @@
 
 Compiled from the referee report plus a read-through of `HoPF.qmd`. Line numbers refer to the current `.qmd`.
 
+*Line references re-checked against `HoPF.qmd` on 26 December 2026 and still valid — the file is 426 lines (was 427); the only change since the list was compiled is one line dropped after l. 411. Sections A–F and the §2 notes date from the referee report; sections N, O, P, Q and X were added as the revision plan developed.*
+
 
 Priority key: **[A]** must fix before resubmission · **[B]** substantive, referee didn't flag · **[C]** structural/framing · **[D]** presentation · **[E]** build · **[F]** citations.
 
@@ -119,6 +121,17 @@ This is what keeps §1's first-order material alive after the §3 cut. It's also
 - [ ] **Q4. Settle P9 first — Q2 depends on it.** If the root y₀ of f(A,x) need not refine x, then D(y₀) need not include D(x), and the two sides of Q2 are quantifying over different domains for reasons that have nothing to do with the Limit Assumption. Pin down Centering before doing the ∀ calculation or the result will be an artefact.
 - [ ] **Q5. Restate Bernadete's case with ∃ instead of infinitary disjunction.** "He would be killed by some god" is naturally existential. Worth checking whether the quantified version of the puzzle behaves the same way as the infinitary one on your semantics — if it does, that's confirmation; if it doesn't, that's the more interesting finding.
 - [ ] **Q6. Caution: this may partly re-import the problem §3 was cut for.** "If A, then all the actual F's would be G" needs some way of restricting a possibilist quantifier to a possibility — which is exactly what §3's 𝐔 / `Ix@` machinery was for, and what B5/B6 say doesn't work yet. Either keep the quantified-counterfactual discussion to unrestricted ∀ (where the issue doesn't arise), or accept that a version of the §3 problem comes back. Decide this *before* drafting, not after.
+
+## N. Dana & Schmid, "Grim Reaper Paradoxes and Patchwork Principles" (JPhil, forthcoming)
+
+Verdict: **no change forced.** Different literature, different target. But there is one sentence worth sharpening, and it's a sentence that should be sharpened anyway.
+
+- [ ] **N1. Sharpen l. 411 from "infinite sequences" to "failures of the Limit Assumption."** Current text: "I can't construct an intuitive case where that happens that doesn't involve infinite sequences like in Bernadete's case." What the argument actually needs is that Disjunction failures require the *absence of a nearest A-possibility* — that's the structural feature, and infinitude is only the usual way of producing it. Dana & Schmid's 16-Bulb loop is a Benardete-*like* paradox with no infinity in it, which makes the conflation visible even though it doesn't itself yield a Disjunction failure (the loop is flatly unsatisfiable; it has no no-minimum structure, so there's no coarse possibility settling a disjunction without settling a disjunct). One clause, and it aligns l. 411 with Q2/Q3, where the Limit Assumption is the operative notion anyway.
+- [ ] **N2. Optional one-line footnote.** Cite them for the finite variant and say in half a sentence why it doesn't generate a Disjunction failure. This fully discharges any "shouldn't you engage with the new JPhil paper?" expectation at minimal cost. Not required — they don't cite Fine 2012 or Bacon 2023 at all, so the conversations genuinely don't intersect.
+- [ ] **N3. Worth knowing: the paper is friendly, not hostile.** It argues *against* B-arguments for finitism — i.e. against the leading reason for thinking the Grim Reaper / gods scenario is metaphysically impossible. If anyone objects that your treatment presupposes the gods case is possible, this is now a citable defence of exactly that. Insurance, not an obligation.
+- [ ] **N4. Independent confirmation of F1: they spell it Benardete.** José Benardete, *Infinity: An Essay in Metaphysics* (Clarendon, 1964). Fix the text and the `.bib` key.
+
+Nothing in their §II.6 logic (the countermodel at (10)–(12)), §III (exact duplication and intrinsicality), or the CTC discussion touches the counterfactual-logic trilemma. Skim-and-cite, don't restructure.
 
 ## O. The finitary result in `blog/possibility-frames/open-question.qmd`
 
