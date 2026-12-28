@@ -65,6 +65,15 @@ format:
       include-in-header:
         - text: |
             <link rel="stylesheet" href="https://use.typekit.net/uzz2drx.css">
+      include-after-body:
+        - text: |
+            <script>
+            // "Other Formats" links: show "Typst", not "Typst (bwblog)" or "Typst (bwpaper)"
+            document.querySelectorAll(".quarto-alternate-formats a").forEach(a => {
+              const t = a.lastChild;
+              if (t) t.textContent = t.textContent.replace(/^Typst \(.*\)$/, "Typst");
+            });
+            </script>
       mainfont: "ff-scala-sans-pro, sans-serif"
       html-math-method: mathjax
       self-contained: false
