@@ -4,7 +4,7 @@ abstract: |
   In his 1981 paper "From Worlds to Possibilities", Lloyd Humberstone developed an approach to modal logic using _possibilities_ rather than possible worlds. Possibilities, unlike worlds, may be incomplete. This paper sets out the possibility frame approach to modal logic, settles an open question about its logic suggested by Wesley Holliday, and shows how it can be used to provide a distinctive theory of conditionals which provides a new way to validate Conditional Excluded Middle.
 date: January 31 2027
 number-sections: true
-draft: false
+draft: true
 image: prism.jpeg
 execute:
   echo: false
@@ -89,7 +89,7 @@ Given these constraints, Humberstone suggests the following theory of truth at a
 
 Given these definitions, it's possible to prove three things. First, every sentence in the language is persistent. If $\mathcal{M} \models_x A$ and $x \leqslant y$, then $\mathcal{M} \models_y A$. For any sentence, truth is always preserved when moving to a refinement. Second, refinability holds for all sentences in the language. This is, as Humberstone notes, easier to state using [$\neg$]. Once we've added negation to the language, refinement becomes the claim that, for any $A$, if $\mathcal{M} \nmodels_x A$, there is some refinement $y$ of $x$ such that $\mathcal{M} \models_y \neg A$. Third, for any set of sentences $\Gamma$ and sentence $A$, the truth at a point of all sentences in $\Gamma$ guarantees the truth of $A$ iff the sequent $\Gamma$ entails $A$ in classical propositional logic. 
 
-In this paper, I'm going to discuss four extensions of this language. Humberstone mentions the first two of these, the second somewhat briefly, but not the second two.
+In this paper, I'm going to discuss three extensions of this language. Humberstone mentions the first two of these, the second somewhat briefly, but not the third.
 
 ## Modal Operators {-}
 
@@ -147,31 +147,13 @@ font_opts <- list(extra.preamble = c("\\usepackage{fontspec}",
                                      "\\setmainfont{Scala Sans Pro}"))
 ```
 
-```{r engine='tikz', engine.opts=font_opts}
+```{r engine='tikz', engine.opts=font_opts, code=readLines('y-frame.tikz')}
 #| label: fig-y-frame
 #| fig.cap: "A simple frame"
 #| fig.ext: 'jpg'
 #| fig.align: center
 #| cache: FALSE
 #| echo: FALSE
-
-\usetikzlibrary{arrows.meta, positioning, calc}
-\begin{tikzpicture}[
-    >=stealth,
-    poss/.style={circle, draw, inner sep=1.5pt, minimum size=6mm, font=\small},
-    refine/.style={dashed, thick, -},
-]
-
-% y-possibilities
-\node[poss] (y0) at (6, 2.5) {$y_0$};
-\node[poss, label=below:{\small $p$}] (y1) at (4.8, 0) {$y_1$};
-\node[poss] (y2) at (7.2, 0) {$y_2$};
-
-% Refinement relations (dashed, no arrowheads)
-\draw[refine] (y0) -- (y1);
-\draw[refine] (y0) -- (y2);
-
-\end{tikzpicture}
 ```
 
 Although there are three points here, there are only four propositions definable, not eight. They are $\emptyset, \{y_1\}, \{y_2\}$ and $\{y_0, y_1, y_2\}$. A set with $y_0$ is not a proposition because it violates persistence. The set $\{y_1, y_2\}$ is not a proposition because it violates refinability. I'll use $p$ for the proposition $\{y_1\}$, but the other three propositions are going to be important.
@@ -194,67 +176,43 @@ Extend this frame by adding a modal image of each of these points. That is, for 
 **R$\Leftrightarrow$win**
 :    $xR_iy \leftrightarrow \forall y' \geqslant y \exists x' \geqslant x \forall x'' \geqslant x' \exists y'' \geqslant y': x''R_iy''$
 
-Note that **R$\Leftrightarrow$win** entails **UpR** and **RDown**, and is entailed by **UpR**, **RDown** and **RRef++** collectively. I'll follow Holliday in calling a frame that satisfies **UpR**, **RDown** and **RRef++** a _Humberstone frame_, and a frame which satisfies **R$\Leftrightarrow$win**, and in which every persistent refinable set is a proposition, a _full frame_. Unless stated otherwise, from here on I'll assume that all frames are full.
-
-## Infinitary Disjunction {-}
-
-I'll add to the language a new symbol $\bigvee$, which forms a new sentence out of any countable set of sentences not containing $\bigvee$. Intuitively, it is true when one of the sentences in the set is true. More formally, its truth at a possibility is defined as follows:
-
-\begin{align*}
-[\bigvee] \quad & \mathcal{M} \models_x \bigvee ({A_1, A_2, \dots})  \text{ iff } \forall y \geqslant x \;\, \exists z \geqslant y :\text{ for some } i \, \mathcal{M} \models_z A_i.
-\end{align*}
-
-Again, it's fairly simple to show that this addition to the language will preserve persistence and refinability. But while this is simple, it is significant, because things could easily have been otherwise.
+Note that **R$\Leftrightarrow$win** entails **UpR** and **RDown**, but it neither entails nor is entailed by **RRef++**. I'll follow Holliday in calling a full frame that satisfies **UpR**, **RDown** and **RRef++** a _Humberstone frame_, and a frame which satisfies **R$\Leftrightarrow$win** a _strong frame_. Unless stated otherwise, from here on I'll assume that all frames are strong as well as full.
 
 ## Quantifiers {-}
 
-The second extension will be to add quantifiers, following a suggestion in @Humberstone1981a [331]. Assume, as usual, that the language has a stock of names $c_1, \dots$, and for each $n$, a stock of $n$-place predicates $F^n_1, F^n_2, \dots$. A _first-order (Humberstone) possibility model_ is a structure $\langle W, \leqslant, D, V \rangle$, where $D$ assigns a non-empty domain of objects to each point, and $V$ interprets the non-logical vocabulary. More precisely:
+The second extension will be to add quantifiers, following a suggestion in @Humberstone1981a [331], which in turn is developed by Matthew @HarrisonTrainor2019. For simplicity, I'm going to just work with constant domains, and rigid names. The upside of this is that the clauses for truth conditions are much simpler than with varying domains, and that I can preserve classical theorems (like $x=x$), even inside the scope of modal operators, and classical inference rules (especially the inference from $a = a$ to $\exists x (x = a)$). The downside is that it doesn't entirely match the intuitive idea of possibilities as stories. Offhand, I'd have said that there are more characters in the Holmes canon than in _A Study in Scarlet_, e.g., Moriarty is in the first but not the second, but we don't have any way to represent that in the constant domain framework. That's a story for another day. (@HarrisonTrainor2019 first develops a constant domain semantics, then a varying domain semantics. I think I'd make slightly different choices to what he does once varying domains are introduced, but the issues here are tricky, and all the choices have surprising consequences. I'll leave that issue for future work, and just present the constant domain side, where I'm following him rather closely.)
 
-- $D$ is a function assigning to each $x \in W$ a non-empty set $D(x)$, the **domain** at $x$.
-- $V$ assigns to each name $c_i$ and each $x \in W$ either a designated element $V(c_i, x) \in D(x)$, or is undefined at $x$.
-- $V$ assigns to each $n$-place predicate $F^n_j$ and each $x \in W$ a set $V(F^n_j, x) \subseteq D(x)^n$, the **extension** of $F^n_j$ at $x$.
+Assume, as usual, that the language has a stock of names $c_1, \dots$, of variables $v_1, \dots$, and for each $n$, a stock of $n$-place predicates $F^n_1, F^n_2, \dots$. A _first-order (Humberstone) possibility model_ is a structure $\langle W, \leqslant, D, V \rangle$, where $D$ is the non-empty domain of objects, and $V$ interprets the non-logical vocabulary. More precisely, $V$ assigns to each name $c_i$ a member of $D$, and to each pair of a predicate $F^n_j$ and a possibility $x$ a set of $n$-tuples $\langle o_1, \dots o_n\rangle \in D^n$, intuitively the **extension** of $F^n_j$ at $x$. These extensions must satisfy two conditions: 
 
-These must satisfy the following constraints:
+Predicate persistence
+:    If $\langle o_1, \dots, o_n \rangle \in V(F^n_j, x)$ and $x \leqslant y$, then $\langle o_1, \dots, o_n \rangle \in V(F^n_j, y)$. 
 
-Domain monotonicity
-:    If $x \leqslant y$, then $D(x) \subseteq D(y)$.
+Predicate refinability
+:    If for all $y \geqslant x$, there is a $z \geqslant y$ such that $\langle o_1, \dots, o_n \rangle \in V(F^n_j, z)$, then $\langle o_1, \dots, o_n \rangle \in V(F^n_j, x)$.
 
-Name coverage
-:    For each name $c_i$ and each $x \in W$, there exists some $y \geqslant x$ such that $V(c_i, y)$ is defined.
-
-Persistence for names
-:    If $V(c_i, x)$ is defined and $x \leqslant y$, then $V(c_i, y)$ is defined and $V(c_i, y) = V(c_i, x)$.
-
-Persistence for predicate extensions
-:    If $\langle o_1, \dots, o_n \rangle \in V(F^n_j, x)$ and $x \leqslant y$, then $\langle o_1, \dots, o_n \rangle \in V(F^n_j, y)$.
-
-Refinability for predicate extensions
-:    If $\langle o_1, \dots, o_n \rangle \notin V(F^n_j, x)$, then there exists some $y \geqslant x$ such that for all $z \geqslant y$, $\langle o_1, \dots, o_n \rangle \notin V(F^n_j, z)$.
-
-Given a model and a variable assignment $g$ mapping variables to objects, truth at a point is defined as follows. Write $g[v/o]$ for the assignment that maps variable $v$ to object $o$ and otherwise agrees with $g$. For a term $t$, write $\llbracket t \rrbracket^{g,x}$ for the denotation of $t$ under $g$ at $x$. This will not always be defined, e.g., when the term is a name that only gets defined at subsequent refinements.
+Say a variable assignment $g$ is a function mapping both names and variables to objects in $D$, such that for any name $c_i$, $g(c_i) = V(c_i)$. That is, variable assignments don't change name assignments. Write $g[v/o]$ for the assignment that maps variable $v$ to object $o$ and otherwise agrees with $g$.
 
 \begin{align*}
-[=] \quad & \mathcal{M}, g \models_x t_1 = t_2 \text{ iff } \forall y \geqslant x \;\, \exists z \geqslant y : \llbracket t_1 \rrbracket^{g,z} \text{ and } \llbracket t_2 \rrbracket^{g,z} \text{ are both defined and equal}; \\
-[F^n] \quad & \mathcal{M}, g \models_x F^n_j(t_1, \dots, t_n) \text{ iff } \forall y \geqslant x \;\, \exists z \geqslant y : \langle \llbracket t_1 \rrbracket^{g,z}, \dots, \llbracket t_n \rrbracket^{g,z} \rangle \in V(F^n_j, z); \\
-[\forall] \quad & \mathcal{M}, g \models_x \forall v \, A \text{ iff } \forall y \geqslant x \, \forall o \in D(y) : \mathcal{M}, g[v/o] \models_y A; \\
-[\exists] \quad & \mathcal{M}, g \models_x  \exists v \, A \text{ iff } \forall y \geqslant x \;\, \exists z \geqslant y \, \exists o \in D(z) : \mathcal{M}, g[v/o] \models_z A.
+[F^n] \quad & \mathcal{M}, g \models_x F^n_j(t_1, \dots, t_n) \text{ iff } \langle g(t_1), \dots, g(t_n) \rangle \in V(F^n_j, x); \\
+[=] \quad & \mathcal{M}, g \models_x t_1 = t_2 \text{ iff } g(t_1) = g(t_2); \\
+[\forall] \quad & \mathcal{M}, g \models_x \forall v \, A \text{ iff } \forall o \in D: \mathcal{M}, g[v/o] \models_x A
 \end{align*}
 
-The propositional connectives are handled exactly as before.
+The propositional connectives and modal operators are handled exactly as before. The clauses here guarantee persistence and refinability hold for all sentences.^[The truth condition for $\forall$ is straightforward, but this is only because we've assumed a constant domain. With a varying domain, we need to say that $\forall x A$ requires that any object $o$ that may be added to the domain at a later refinement $y$ will be such that $\mathcal{M}, g[v/o] \models_y A$. If we just quantify over objects which exist at $x$, we can't guarantee that the truth conditions for $\forall$ will be persistent. This problem is sidestepped with constant domains.] (The proof is a fairly simple inductive proof on the complexity of sentences.) Then treat $\exists$ as a defined connective: $\exists x A =_{df} \neg \forall x \neg A$. Spelling this out, we get the following clause for $\exists$:
 
-The surprising thing here is the $\forall\exists$ pattern in clauses for identity and for non-logical predicates. We need to write the clause that way, rather than just saying for example that $Fa$ is true at $x$ if $\llbracket a \rrbracket^{g,x} \in \llbracket F \rrbracket^{g,x}$, for two related reasons. First, we're in classical logic, so for any name $c$ we want $c=c$ to come out true, even when $c$ lacks a denotation at $x$. Second, we want $\forall y: Fy$ to entail $Fc$. So if $\forall y: Fy$ is true at $x$, we need $Fc$ to be true at $x$ even when $c$ lacks a denotation.
+\begin{align*}
+[\exists] \quad & \mathcal{M}, g \models_x \exists v \, A \text{ iff for every } y \geqslant x \text{ there is some } z \geqslant y \text{ and some } o \in D \text{ such that } \mathcal{M}, g[v/o] \models_z A
+\end{align*}
 
-The underlying problem here is that it's impossible to have an equivalent of the refinability condition for names. It seems reasonable to have a name, say 'Holmes', which picks out a particular individual, say Holmes, at all refinements where Holmes is in the domain. But we don't want that to imply that Holmes is already in the domain. So even if 'Holmes' will never denote something other than Holmes, it's not already true that it denotes Holmes. The complications in the above clauses are downstream of the fact that denotation does not satisfy refinability in just that way.
+One striking feature of this system, which it shares with supervaluational semantics, is that $\exists x Fx$ can be true at a possibility even though no substitution instance is true at that possibility. To see this, consider the simple three possibility frame in @fig-y-frame, and extend it to a first-order model as follows. There are just two objects, $o_1$ and $o_2$, and a single one-place predicate $F$, with $V(F, y_0) = \emptyset, V(F, y_1) = \{o_1\}$, and $V(F, y_2) = \{o_2\}$. Then at $y_0$, there will be no possible denotation for $t$ which makes $Ft$ true. But since $\forall x \neg Fx$ is not true at any refinement, $\neg \forall x \neg Fx$ is true at $y_0$, i.e., $\exists x Fx$ is true at $y_0$. Intuitively, $\exists x Fx$ means that however the story is refined, it can be refined further such that something is $F$.
 
-In the special case where every name already has a denotation at $x$, the atomic clauses simplify in just the way you would hope. If $t_1, \dots, t_n$ are variables, or names that already have denotations at $x$, then by persistence of names and predicate extensions the $\forall\exists$ quantifier prefix collapses: $\mathcal{M}, g \models_x t_1 = t_2$ iff $\llbracket t_1 \rrbracket^{g,x} = \llbracket t_2 \rrbracket^{g,x}$, and $\mathcal{M}, g \models_x F^n_j(t_1, \dots, t_n)$ iff $\langle \llbracket t_1 \rrbracket^{g,x}, \dots, \llbracket t_n \rrbracket^{g,x} \rangle \in V(F^n_j, x)$. The more complex clauses above are needed only to handle the case where some name occurring in the formula lacks a denotation at $x$ but is guaranteed to acquire one.
+## Conditionals {#sec-f-conditionals}
 
-This is a possibilist treatment of the universal quantifier, in contrast to the actualist quantifiers discussed in @HarrisonTrainor2019. I'll return in @sec-quant to the reasons we are best off using possibilist quantifiers, and the difficulties this raises for talking about just what's true in a possibility.
+The third and final extension is to add a conditional operator, $\boxright$, to Humberstone's model. The picture here is fairly familiar from the literature on conditionals. (In fact, the moving parts are all in @Humberstone2011 [Ch. 7].) Add to the model a function $f$ from propositions and possibilities to propositions. (Remember that propositions are not arbitrary sets of possibilities; they have to obey versions of persistence and refinability.) For each proposition^[I'll abuse notation here to let $A$ sometimes be a sentence, and sometimes a proposition, i.e., the set of points where the sentence is true.] $A$, define a relation $R_A$ such that $xR_Ay$ iff $y \in f(A, x)$. The most fundamental constraint I'll put on $f$ is that each $R_A$ satisfies whatever constraints we put on accessibility relations in general. In this paper, that's **R$\Leftrightarrow$win**, but if you prefer different constraints on $R$, you should make the corresponding change here. Then $A \boxright B$ is true at $x$ iff $B$ is true at every $y \in f(A, x)$.
 
+As with many existing theories of conditionals, for a fixed $A$, $A \boxright$ is just another box. It follows that what we've said about boxes carries over here, so conditionals are persistent and refinable. 
 
-
-## Modal Constraints {-}
-
-
+This is a very weak theory of conditionals. It doesn't even validate modus ponens, which requires that $x \in f(A, x)$ whenever $A$ is true at $x$. I'll add further constraints in @sec-conditionals.
 
 # Logics Determinable on Humberstone Frames {#sec-proof}
 
